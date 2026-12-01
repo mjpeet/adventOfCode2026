@@ -1,0 +1,10 @@
+# .NET build output
+bin/
+obj/
+*.user
+
+# Visual Studio
+.vs/
+
+# Advent of Code puzzle inputs are personal to each account — don't share publicly
+src/AdventOfCode2026/Inputs/*.txt
