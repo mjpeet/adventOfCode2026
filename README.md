@@ -1,6 +1,6 @@
 # Advent of Code 2026
 
-C# solutions, one console app per year.
+https://adventofcode.com/2026
 
 ## Structure
 
