@@ -6,21 +6,42 @@ public static class Day02
 {
     public static void Run()
     {
-        var lines = InputReader.ReadLines(1);
+        var day = 2;
+        var lines = InputReader.ReadLines(day);
+        Console.WriteLine($"line: {lines[0]}");
 
-        Console.WriteLine($"Part 1: {Part1(lines)}");
-        Console.WriteLine($"Part 2: {Part2(lines)}");
+        int prev = 0;
+        int wraps = 0;
+
+        foreach(char ch in lines[0])
+        {
+            var idx = Index(ch);
+
+            if (idx <= prev)
+            {
+                wraps++;
+            }
+
+            prev = idx;
+
+        }
+
+        Console.WriteLine($"--> {prev + 6 * wraps}");
+
+        Console.WriteLine($"Part 2 -->");
+
+
+
     }
 
-    public static long Part1(string[] lines)
+    static int Index(char c) => c switch
     {
-        // TODO
-        return 0;
-    }
-
-    public static long Part2(string[] lines)
-    {
-        // TODO
-        return 0;
-    }
+        'r' => 0,
+        'o' => 1,
+        'y' => 2,
+        'g' => 3,
+        'b' => 4,
+        'v' => 5,
+        _ => throw new ArgumentException($"Unexpected colour '{c}'")
+    };
 }
