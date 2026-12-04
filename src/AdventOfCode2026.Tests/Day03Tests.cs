@@ -4,26 +4,149 @@ namespace AdventOfCode2026.Tests;
 
 public class Day03Tests
 {
-    private static readonly string[] SampleInput =
-    [
-        // TODO: replace with the actual sample input from the puzzle description
-        "sample line 1",
-        "sample line 2",
-    ];
-
-    [Fact(Skip = "Day03 logic not implemented yet")]
-    public void Part1_SampleInput_ReturnsExpectedValue()
+    public static TheoryData<string[], long> Part1Cases => new()
     {
-        var result = Day03.Part1(SampleInput);
+        // TODO: replace with the actual sample input(s) and expected value(s) from the puzzle description
+        //{ ["sample line 1", "sample line 2"], 0 },
+        { ["#####",
+            "#####",
+            "#####",
+            "#####",
+            "#####"], 30 },
+        { ["#.#.#",
+            ".....",
+            "#.#.#",
+            ".....",
+            "#.#.#",], 5 },
 
-        Assert.Equal(0, result); // TODO: replace with expected value once Part1 is implemented
+        { ["#..#",
+            ".##.",
+            ".##.",
+            "#..#",], 2 },
+
+        { ["#...#",
+            ".....",
+            "..#.#",
+            ".....",
+            "#.#.#",], 2 },
+
+        { ["#...#..",
+            ".......",
+            "..#...#",
+            ".......",
+            "#...#..",
+            ".......",
+            "..#...#",], 2 },
+
+        { [".##..",
+            ".##.#",
+            ".....",
+            "#.##.",
+            "..##.",], 2 },
+
+        { ["#...#",
+            ".....",
+            ".....",
+            ".....",
+            "#...#",], 1 },
+
+        { [".#..#",
+            ".....",
+            ".....",
+            ".#..#",
+            ".....",
+            ".....",], 1 },
+
+        { [".....",
+            ".##..",
+            ".##..",
+            ".....",], 1 },
+
+        { ["#.###",
+            ".##.#",
+            "##.##",
+            ".#.#.",
+            ".##.#",], 1 },
+    };
+
+    public static TheoryData<string[], long> Part2Cases => new()
+    {
+        // TODO: replace with the actual sample input(s) and expected value(s) from the puzzle description
+        //{ ["sample line 1", "sample line 2"], 0 },
+
+        { ["#...#",
+        ".....",
+        ".....",
+        ".....",
+        "#...#"], 1 },
+
+        { [".#...",
+        "....#",
+        ".....",
+        "#....",
+        "...#."], 1 },
+
+        { ["..#..",
+        ".....",
+        "#...#",
+        ".....",
+        "..#.."], 1 },
+
+        { ["....#..",
+        ".......",
+        "#......",
+        ".......",
+        "......#",
+        ".......",
+        "..#...."], 1 },
+
+        { ["#..#..#",
+        ".......",
+        ".......",
+        "#..#..#",
+        ".......",
+        ".......",
+        "#..#..#"], 6 },
+
+        { ["..#....",
+            "....#..",
+            ".#....#",
+            "...#...",
+            "#....#.",
+            "..#....",
+            "....#.."], 6 },
+
+        { ["#.###",
+            ".##.#",
+            "##.##",
+            ".#.#.",
+            ".##.#"], 5 },
+
+        { ["#######",
+            "#######",
+            "#######",
+            "#######",
+            "#######",
+            "#######",
+            "#######"], 196 },
+
+    };
+
+    [Theory] //(Skip = "Day03 logic not implemented yet")]
+    [MemberData(nameof(Part1Cases))]
+    public void Part1_ReturnsExpectedValue(string[] lines, long expected)
+    {
+        var result = Day03.Part1(lines);
+
+        Assert.Equal(expected, result);
     }
 
-    [Fact(Skip = "Day03 logic not implemented yet")]
-    public void Part2_SampleInput_ReturnsExpectedValue()
+    [Theory(Skip = "Day03 logic not implemented yet")]
+    [MemberData(nameof(Part2Cases))]
+    public void Part2_ReturnsExpectedValue(string[] lines, long expected)
     {
-        var result = Day03.Part2(SampleInput);
+        var result = Day03.Part2(lines);
 
-        Assert.Equal(0, result); // TODO: replace with expected value once Part2 is implemented
+        Assert.Equal(expected, result);
     }
 }
